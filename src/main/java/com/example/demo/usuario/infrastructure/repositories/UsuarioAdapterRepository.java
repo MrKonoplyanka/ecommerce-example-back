@@ -1,5 +1,7 @@
 package com.example.demo.usuario.infrastructure.repositories;
 
+import java.util.Optional;
+
 import org.springframework.stereotype.Repository;
 
 import com.example.demo.usuario.domain.models.UsuarioPOJO;
@@ -15,15 +17,19 @@ public class UsuarioAdapterRepository implements UsuarioRepository {
 		this.usuarioJPARepository = usuarioJPARepository;
 	}
 
-	@Override
-	public UsuarioPOJO findUsuarioByUsuarioYContrasena(String usuario, String contrasena) {
-		return usuarioJPARepository.findByUsuarioAndContrasena(usuario, contrasena).toDomain();
-	}
+    @Override
+    public Optional<UsuarioPOJO> findByUsuario(String usuario) {
+        return usuarioJPARepository.findByUsuario(usuario)
+                                   .map(UsuarioEntity::toDomain);
+    }
 
 	@Override
 	public UsuarioPOJO saveUsuario(String usuario, String contrasena) {
-		UsuarioEntity usuarioEntity = new UsuarioEntity(usuario, contrasena);
-		return usuarioJPARepository.save(usuarioEntity).toDomain();
+		UsuarioEntity usuarioEntity = usuarioJPARepository.findByUsuario(usuario).orElse(null);
+		if(null != usuarioEntity) {
+			return null;
+		}
+		return usuarioJPARepository.save(new UsuarioEntity(usuario, contrasena)).toDomain();
 	}
 
 }

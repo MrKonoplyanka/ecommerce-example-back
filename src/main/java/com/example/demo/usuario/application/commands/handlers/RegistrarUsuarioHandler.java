@@ -3,6 +3,7 @@ package com.example.demo.usuario.application.commands.handlers;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.usuario.application.commands.RegistrarUsuarioCommand;
+import com.example.demo.usuario.domain.exceptions.InvalidPasswordException;
 import com.example.demo.usuario.domain.models.UsuarioPOJO;
 import com.example.demo.usuario.domain.repositories.UsuarioRepository;
 
@@ -16,6 +17,10 @@ public class RegistrarUsuarioHandler {
 	}
 
 	public UsuarioPOJO handle(RegistrarUsuarioCommand command) {
-		return usuarioRepository.saveUsuario(command.getUsuario(), command.getContrasena().getValue());
+		UsuarioPOJO usuario = usuarioRepository.saveUsuario(command.getUsuario(), command.getContrasena().getValue());
+		if(null == usuario) {
+			throw new InvalidPasswordException("Usuario ya existente");
+		}
+		return usuario;
 	}
 }

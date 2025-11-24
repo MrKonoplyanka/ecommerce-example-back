@@ -26,7 +26,7 @@ public class UsuarioRestController {
 	}
 
 	@GetMapping("/login/{usuario}/{contrasena}")
-	public UsuarioPOJO loginUsuario(@PathVariable String usuario, @PathVariable String contrasena) {
+	public UsuarioPOJO loginUsuario(@PathVariable String usuario, @PathVariable ContrasenaVO contrasena) {
 		LoginUsuarioQuery query = new LoginUsuarioQuery(usuario, contrasena);
 		return loginUsuarioHandler.handle(query);
 	}

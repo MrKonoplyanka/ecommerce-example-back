@@ -1,5 +1,7 @@
 package com.example.demo.usuario.application.querys;
 
+import com.example.demo.usuario.domain.vo.ContrasenaVO;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
@@ -9,5 +11,5 @@ import lombok.Setter;
 @AllArgsConstructor
 public class LoginUsuarioQuery {
 	private String usuario;
-	private String contrasena;
+	private ContrasenaVO contrasena;
 }
