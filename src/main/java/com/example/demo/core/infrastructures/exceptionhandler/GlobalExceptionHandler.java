@@ -13,7 +13,7 @@ public class GlobalExceptionHandler {
 	 @ExceptionHandler(InvalidPasswordException.class)
 	    public ResponseEntity<String> handleInvalidPasswordException(InvalidPasswordException ex) {
 	        return ResponseEntity
-	                .status(HttpStatus.BAD_REQUEST)
+	                .status(HttpStatus.UNAUTHORIZED)
 	                .body(ex.getMessage());
 	    }
 }

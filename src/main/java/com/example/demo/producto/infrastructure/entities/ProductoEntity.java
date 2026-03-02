@@ -31,13 +31,22 @@ public class ProductoEntity {
 
 	@Column(nullable = false)
 	private Float precio;
+	
+	@Column(nullable = false)
+	private String description;
+	
+	@Column(nullable = false)
+	private String imageUrl;
+	
+	@Column(nullable = false)
+	private boolean available;
 
 	public static ProductoEntity fromDomain(ProductoPOJO producto) {
-		return new ProductoEntity(producto.getId(), producto.getNombre(), producto.getPrecio().getValue());
+		return new ProductoEntity(producto.getId(), producto.getNombre(), producto.getPrecio().getValue(), producto.getDescription(), producto.getImageUrl(), producto.isAvailable());
 	}
 
 	public ProductoPOJO toDomain() {
-		return new ProductoPOJO(this.idProducto, this.nombre, new PrecioVO(this.precio));
+		return new ProductoPOJO(this.idProducto, this.nombre, new PrecioVO(this.precio), this.description, this.imageUrl, this.available);
 	}
 
 }

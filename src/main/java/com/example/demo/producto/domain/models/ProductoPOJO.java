@@ -15,4 +15,7 @@ public class ProductoPOJO {
 	private Long id;
 	private String nombre;
 	private PrecioVO precio;
+	private String description;
+	private String imageUrl;
+	private boolean available;
 }
